@@ -1,50 +1,31 @@
 # Monitoring Izin
 
-Aplikasi web (HTML/CSS/JavaScript murni, tanpa build) untuk memantau tahapan permohonan izin usaha ketenagalistrikan (IUPTLS dan IUJPTL): 7 tahap proses, input data teknis perusahaan, dan export CSV / Excel / PDF.
+Aplikasi web statis (HTML, CSS, JavaScript) untuk memantau tahapan permohonan izin ketenagalistrikan:
+OSS → Dinas PMPTSP → Dinas ESDM, lengkap dengan durasi tiap tahap, verifikator, dan ekspor CSV/XLSX/PDF.
 
-## Struktur
-
+## Struktur file
 ```
-monitoring-izin/
-├── index.html      # halaman utama
-├── css/style.css   # tampilan
-├── js/app.js       # logika aplikasi
-├── assets/logo.jpg # logo latar login & sidebar
-└── README.md
-```
-
-## Menjalankan secara lokal
-
-Buka `index.html` di browser, atau jalankan server statis:
-
-```bash
-python3 -m http.server 8000
-# lalu buka http://localhost:8000
+├── index.html              halaman utama
+├── css/style.css           tampilan
+├── js/app.js               logika aplikasi dan data contoh
+├── assets/
+│   ├── logo.png            logo
+│   ├── favicon.png         ikon tab browser
+│   ├── login-bg.jpg        latar halaman login
+│   └── sidebar-bg.jpg      gambar menu samping
+├── .github/workflows/pages.yml   deploy otomatis ke GitHub Pages
+└── .nojekyll
 ```
 
-## Publikasi di GitHub Pages
+## Deploy ke GitHub Pages
+1. Buat repository baru di github.com, lalu unggah semua isi folder ini (termasuk `.github` dan `.nojekyll`).
+2. Buka **Settings → Pages**, pada **Source** pilih **GitHub Actions**.
+3. Setelah proses di tab **Actions** selesai, aplikasi dapat dibuka di `https://<username>.github.io/<nama-repo>/`.
 
-1. Buat repository baru di github.com, lalu upload seluruh isi folder ini (pastikan `index.html` berada di root repo).
-2. Buka **Settings → Pages**.
-3. Pada **Build and deployment**, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu **Save**.
-4. Tunggu beberapa menit. Alamat aplikasi: `https://<username>.github.io/<nama-repo>/`.
+## Menjalankan di komputer
+Buka `index.html` di browser, atau jalankan `python3 -m http.server` lalu buka `http://localhost:8000`.
 
-## Akun demo
-
-| Username | Kata sandi | Peran |
-|----------|-----------|-------|
-| admin    | admin123  | Admin (OSS) |
-| dpmptsp  | dpmptsp123 | Dinas DPMPTSP |
-| esdm     | esdm123   | Dinas ESDM |
-
-> **Penting:** login ini hanya simulasi di sisi browser. Username dan kata sandi tertulis di `js/app.js` dan bisa dibaca siapa pun yang membuka repo atau situs. Jangan gunakan untuk data rahasia atau kata sandi sungguhan. Untuk pemakaian nyata, gunakan backend dengan autentikasi sungguhan.
-
-## Penyimpanan data
-
-- Data disimpan di `localStorage` browser masing-masing pengguna. Data tidak dibagikan antar perangkat atau pengguna.
-- **Backup Data** mengunduh file `.json`; **Pulihkan Data** (khusus admin) memuatnya kembali.
-- Menghapus data situs/cache browser akan menghapus data lokal, jadi lakukan backup berkala.
-
-## Ketergantungan
-
-Export Excel dan PDF memuat pustaka ExcelJS, jsPDF, dan jsPDF-AutoTable dari cdnjs saat dipakai, sehingga memerlukan koneksi internet.
+## Catatan
+- Data masih berupa data contoh di `js/app.js` dan kembali ke awal saat halaman dimuat ulang.
+- Login hanya simulasi: nama pengguna dan kata sandi terbaca di `js/app.js`. Jangan dipakai untuk data rahasia.
+- Ekspor XLSX/PDF memuat pustaka dari cdnjs.cloudflare.com, jadi butuh internet.
