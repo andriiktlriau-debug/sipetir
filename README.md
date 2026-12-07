@@ -1,31 +1,51 @@
-# Monitoring Izin
+# Monitoring Izin – SIPETIR
 
-Aplikasi web statis (HTML, CSS, JavaScript) untuk memantau tahapan permohonan izin ketenagalistrikan:
-OSS → Dinas PMPTSP → Dinas ESDM, lengkap dengan durasi tiap tahap, verifikator, dan ekspor CSV/XLSX/PDF.
+Sistem Informasi Perizinan Ketenagalistrikan Riau: aplikasi web statis (HTML/CSS/JavaScript, tanpa build) untuk memantau tahapan permohonan izin IUPTLS dan IUJPTL, data teknis, serta ekspor CSV / Excel / PDF.
 
-## Struktur file
+## Struktur
+
 ```
-├── index.html              halaman utama
-├── css/style.css           tampilan
-├── js/app.js               logika aplikasi dan data contoh
-├── assets/
-│   ├── logo.png            logo
-│   ├── favicon.png         ikon tab browser
-│   ├── login-bg.jpg        latar halaman login
-│   └── sidebar-bg.jpg      gambar menu samping
-├── .github/workflows/pages.yml   deploy otomatis ke GitHub Pages
-└── .nojekyll
+index.html          # halaman utama
+css/style.css       # seluruh gaya
+js/app.js           # logika aplikasi & data contoh
+assets/             # logo & gambar latar
+.github/workflows/  # deploy otomatis ke GitHub Pages
+```
+
+## Menjalankan lokal
+
+Buka `index.html` langsung di browser, atau jalankan server sederhana:
+
+```bash
+python3 -m http.server 8000
+# lalu buka http://localhost:8000
 ```
 
 ## Deploy ke GitHub Pages
-1. Buat repository baru di github.com, lalu unggah semua isi folder ini (termasuk `.github` dan `.nojekyll`).
-2. Buka **Settings → Pages**, pada **Source** pilih **GitHub Actions**.
-3. Setelah proses di tab **Actions** selesai, aplikasi dapat dibuka di `https://<username>.github.io/<nama-repo>/`.
 
-## Menjalankan di komputer
-Buka `index.html` di browser, atau jalankan `python3 -m http.server` lalu buka `http://localhost:8000`.
+1. Buat repository baru di GitHub, lalu push seluruh isi folder ini ke branch `main`.
+2. Buka **Settings → Pages → Build and deployment → Source** dan pilih **GitHub Actions**.
+3. Setiap push ke `main` akan otomatis ter-deploy. Alamatnya: `https://<username>.github.io/<nama-repo>/`.
 
-## Catatan
-- Data masih berupa data contoh di `js/app.js` dan kembali ke awal saat halaman dimuat ulang.
-- Login hanya simulasi: nama pengguna dan kata sandi terbaca di `js/app.js`. Jangan dipakai untuk data rahasia.
-- Ekspor XLSX/PDF memuat pustaka dari cdnjs.cloudflare.com, jadi butuh internet.
+```bash
+git init -b main
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/<username>/<nama-repo>.git
+git push -u origin main
+```
+
+## Akun demo
+
+| Username | Kata sandi | Peran |
+|----------|------------|-------|
+| admin    | admin123   | OSS / Admin |
+| dpmptsp  | dpmptsp123 | Dinas PMPTSP |
+| desdm    | DESDM123   | Dinas ESDM |
+
+## ⚠️ Catatan keamanan & keterbatasan
+
+- **Login hanya simulasi di sisi klien.** Daftar pengguna dan kata sandi tertulis di `js/app.js` sehingga dapat dibaca siapa pun yang membuka repo/situs. **Jangan** memakai kata sandi asli dan **jangan** memasukkan data pemohon yang nyata ke repo publik.
+- **Data tidak tersimpan.** Data hanya ada di memori browser; menyegarkan halaman mengembalikan ke data contoh. Untuk pemakaian nyata dibutuhkan backend/database (mis. Supabase, Firebase, atau API sendiri).
+- Tombol **Backup Data** mengunduh snapshot data dalam format JSON.
+- Ekspor Excel/PDF memuat pustaka (ExcelJS, jsPDF) dari cdnjs sehingga membutuhkan internet.

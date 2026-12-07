@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Monitoring Izin</title>
-<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="out">
@@ -31,10 +30,18 @@
 </main>
 <main id="vt" class="hid">
 <div class="bar" style="align-items:center"><div><h2 id="ttl" style="margin:0;font-size:20px"></h2><div class="note" id="tsb"></div></div></div>
-<div class="tbs" id="tb1"><button class="tb" id="tex">Export Data</button></div>
+<div class="tbs" id="tb1"><button class="tb" id="tex">Export Data</button><button class="tb" id="tdb">Database 2022-2026</button></div>
 <div class="stats" id="tst"></div>
 <div class="bar"><input id="tq" placeholder="Cari nama perusahaan atau nomor kegiatan usaha..."><select id="tf"><option value="all">Semua status data</option><option value="lengkap">Lengkap</option><option value="belum">Belum lengkap</option><option value="kosong">Belum diisi</option></select></div>
 <div id="tlist"></div>
+</main>
+<main id="vd" class="hid">
+<div class="pgt" id="dbt"></div>
+<div class="note" id="dbs" style="margin:-6px 0 12px"></div>
+<div class="tbs" id="tb2"><button class="tb" id="dbx">Export Data</button></div>
+<div class="stats" id="dby"></div>
+<div class="bar"><input id="dbq" placeholder="Cari nama perusahaan, NKU, atau nomor permohonan..."></div>
+<div class="dbw"><table class="dbtab" id="dbtab"></table></div>
 </main>
 <dialog id="dlg"><h3 style="margin:0 0 6px">Permohonan Baru</h3>
 <label>Nama Perusahaan</label><input id="n">
@@ -52,7 +59,7 @@
 <div class="act" style="justify-content:flex-end;margin-top:14px"><button id="dc">Batal</button><button class="p" id="do">Setujui & Lanjut</button></div></dialog>
 <dialog id="dlgh"><h3 style="margin:0 0 6px">Hapus Permohonan?</h3><div class="note" id="dht"></div><div class="note" style="margin-top:6px">Data permohonan ini akan dihapus dan tidak dapat dikembalikan.</div><div class="act" style="justify-content:flex-end;margin-top:14px"><button id="hc">Batal</button><button class="dg" id="hy">Hapus</button></div></dialog>
 <dialog id="dlgb"><h3 style="margin:0 0 6px">Kembali ke Tahap Sebelumnya?</h3><div class="note" id="dbt"></div><div class="act" style="justify-content:flex-end;margin-top:14px"><button id="bc">Batal</button><button class="p" id="bk">Ya, Kembalikan</button></div></dialog>
-<dialog id="dlge"><h3 style="margin:0 0 6px">Export Data</h3><div class="note">Pilih format file. Excel dan PDF sudah dirapikan dan siap dicetak.</div><div class="act" style="flex-direction:column;align-items:stretch;margin-top:12px"><button class="tb" id="xc" style="width:100%">CSV</button><button class="tb" id="xx" style="width:100%">Excel (.xlsx)</button><button class="tb" id="xp" style="width:100%">PDF</button></div><div class="act" style="justify-content:flex-end;margin-top:12px"><button id="xb">Batal</button></div></dialog>
+<dialog id="dlge"><h3 style="margin:0 0 6px">Export Data</h3><div class="note">Pilih format file. Excel dan PDF sudah dirapikan dan siap dicetak.</div><div id="xyw" style="display:none;margin-top:10px"><label>Tahun izin terbit</label><select id="xy"><option value="all">Semua tahun</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option><option>2027</option></select></div><div class="act" style="flex-direction:column;align-items:stretch;margin-top:12px"><button class="tb" id="xc" style="width:100%">CSV</button><button class="tb" id="xx" style="width:100%">Excel (.xlsx)</button><button class="tb" id="xp" style="width:100%">PDF</button></div><div class="act" style="justify-content:flex-end;margin-top:12px"><button id="xb">Batal</button></div></dialog>
 <dialog id="dlgt"><h3 id="dtt" style="margin:0 0 4px"></h3><div class="note" id="dts"></div>
 <div id="dtf"></div>
 <div class="err" id="dte"></div>

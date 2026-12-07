@@ -1,4 +1,3 @@
-
 var STAGES=[
 {n:"Permohonan Masuk",o:"OSS"},
 {n:"Verifikasi Administrasi",o:"Dinas PMPTSP"},
@@ -15,7 +14,7 @@ var D=[
 {id:"IZN-2026-0105",nk:"9120014567105",np:"PMH-2026-0105",nm:"PT Dumai Power Services",jn:"Izin Usaha Penyediaan Tenaga Listrik untuk Kepentingan Sendiri",st:5,done:false,log:["2026-10-05","2026-10-05","2026-10-09","2026-10-19","2026-10-28","2026-11-06"],by:["Admin","Verifikator 1","NANO TRISUCI, ST","Verifikator 1","M. DEDI, ST"],lk:{1:"https://example.com/tabel-verifikasi/0105-adm",2:"https://example.com/tabel-verifikasi/0105-teknis"}},
 {id:"IZN-2026-0106",nk:"9120014567106",np:"PMH-2026-0106",nm:"PT Bengkalis Elektrik Jaya",jn:"Izin Usaha Jasa Penunjang Tenaga Listrik",st:6,done:false,log:["2026-09-22","2026-09-22","2026-09-28","2026-10-08","2026-10-16","2026-10-27","2026-11-04"],by:["Admin","Verifikator 1","NANO TRISUCI, ST","Verifikator 1","M. DEDI, ST","NANO TRISUCI, ST"],lk:{1:"https://example.com/tabel-verifikasi/0106-adm",2:"https://example.com/tabel-verifikasi/0106-teknis"}},
 {id:"IZN-2026-0107",nk:"9120014567107",np:"PMH-2026-0107",nm:"PT Pelalawan Energi Sejahtera",jn:"Izin Usaha Penyediaan Tenaga Listrik untuk Kepentingan Sendiri",st:6,done:true,log:["2026-09-01","2026-09-01","2026-09-04","2026-09-15","2026-09-22","2026-10-01","2026-10-08","2026-10-15"],by:["Admin","Verifikator 1","NANO TRISUCI, ST","Verifikator 1","M. DEDI, ST","NANO TRISUCI, ST","Verifikator 2"],lk:{1:"https://example.com/tabel-verifikasi/0107-adm",2:"https://example.com/tabel-verifikasi/0107-teknis"}}];
-D[6].tek={iuptls:{kab:"Pelalawan",alamat:"Jl. Lintas Timur Km 45, Pangkalan Kerinci",pic:"Hendra Saputra",wa:"081234567890",email:"hendra@contoh.co.id",kap:"3200",kapu:"kW",pemb:[{jenis:"Pembangkit Listrik Tenaga Diesel (PLTD)",jml:"2",sifat:"Utama"},{jenis:"Pembangkit Listrik Tenaga Surya (PLTS)",jml:"1",sifat:"Cadangan"}],umku:"UMKU-120000000123",tglumku:"2025-02-10",lamp:"https://example.com/lampiran-teknis-pelalawan",izin:"https://example.com/izin-iuptls-pelalawan"}};
+D[6].tek={iuptls:{kab:"Pelalawan",alamat:"Jl. Lintas Timur Km 45, Pangkalan Kerinci",pic:"Hendra Saputra",wa:"081234567890",email:"hendra@contoh.co.id",kapkw:"3200",kapkva:"4000",pemb:[{jenis:"Pembangkit Listrik Tenaga Diesel (PLTD)",jml:"2",sifat:"Utama"},{jenis:"Pembangkit Listrik Tenaga Surya (PLTS)",jml:"1",sifat:"Cadangan"}],umku:"UMKU-120000000123",tglumku:"2025-02-10",lamp:"https://example.com/lampiran-teknis-pelalawan",izin:"https://example.com/izin-iuptls-pelalawan"}};
 D[5].tek={iujptl:{kab:"Bengkalis",pic:"Siti Rahma",wa:"082198765432",email:"siti@contoh.co.id",noizin:"IZIN-IUJPTL-0456/2025",tglizin:"2025-03-20",usaha:[{jenis:"Pembangunan dan pemasangan Instalasi Tenaga Listrik",bidang:"Distribusi Tenaga Listrik",sub:"Jaringan distribusi tegangan menengah",kual:"Menengah",nosert:"SBU-0123/2025",noreg:"REG-0098765",tgl:"2025-03-14"}],lamp:"https://example.com/lampiran-teknis-bengkalis",izin:"https://example.com/izin-iujptl-bengkalis"}};
 var filt="all",stageF=-1;
 function fmt(s){var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
@@ -65,8 +64,8 @@ if(b.dataset.a==="back"){if(!ME||ME.u!=="admin"||!(d.done||d.st>1))return;var t=
 if(b.dataset.a==="del"){if(!ME||ME.u!=="admin")return;document.getElementById("dht").textContent=d.nm+" ("+d.nk+")";document.getElementById("dlgh").showModal();return}
 if(!(ME&&AUTH[d.st].indexOf(ME.u)>-1))return;
 document.getElementById("dnt").textContent=d.nm+" · Tahap "+(d.st+1)+": "+STAGES[d.st].n;dnN.value="";var ds=document.getElementById("dns");var lst=(d.st===2||d.st===4||d.st===5)?TT_ESDM:TT_DP;ds.innerHTML='<option value="">-- Pilih Verifikator --</option>'+lst.map(function(x){return "<option>"+esc(x)+"</option>"}).join("");dnN.style.display="none";ds.style.display="block";ds.style.borderColor="";document.getElementById("lkw").style.display=(d.st===1||d.st===2)?"block":"none";document.getElementById("dtw").style.display=(d.st===6)?"block":"none";document.getElementById("dtgl").value=today();dnN.style.borderColor="";var lk=document.getElementById("lkn");lk.value="";lk.style.borderColor="";cek();dlgN.showModal();ds.focus()};
-function okDn(){if(document.getElementById("do").disabled)return;var v=nmv();if(!v){var el=document.getElementById("dns");el.style.borderColor="#c0392b";el.focus();return}var d=D[pend];var vf=(d.st===1||d.st===2);var lk=document.getElementById("lkn"),L=lk.value.trim();
-if(vf&&(!L||!/^https?:\/\//i.test(L))){lk.style.borderColor="#c0392b";lk.focus();return}
+function okDn(){if(document.getElementById("do").disabled)return;var v=nmv();if(!v){var el=document.getElementById("dns");el.style.borderColor="#cb5a4f";el.focus();return}var d=D[pend];var vf=(d.st===1||d.st===2);var lk=document.getElementById("lkn"),L=lk.value.trim();
+if(vf&&(!L||!/^https?:\/\//i.test(L))){lk.style.borderColor="#cb5a4f";lk.focus();return}
 d.lk=d.lk||{};if(vf)d.lk[d.st]=L;d.by[d.st]=v;
 if(d.st===6){d.done=true;d.log[7]=document.getElementById("dtgl").value||today()}else{d.st++;d.log[d.st]=today()}dlgN.close();render()}
 function cek(){var d=D[pend];if(!d)return;var vf=(d.st===1||d.st===2);var ok=nmv()&&(!vf||/^https?:\/\/\S+/i.test(document.getElementById("lkn").value.trim()))&&(d.st!==6||!!document.getElementById("dtgl").value);document.getElementById("do").disabled=!ok}
@@ -76,13 +75,10 @@ document.getElementById("dns").onchange=function(){this.style.borderColor="";cek
 document.getElementById("dtgl").oninput=cek;document.getElementById("dtgl").onchange=cek;
 document.getElementById("lkn").oninput=function(){this.style.borderColor="";cek()};
 document.getElementById("do").onclick=okDn;
-var DL={save:function(o){return new Promise(function(res,rej){try{
-var ext=(o.filename.split(".").pop()||"").toLowerCase();
-var types={csv:"text/csv;charset=utf-8",html:"text/html;charset=utf-8"};
-var b=(o.data instanceof Blob)?o.data:new Blob([o.data],{type:types[ext]||"text/plain;charset=utf-8"});
-var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=o.filename;
-document.body.appendChild(a);a.click();
-setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);res()}catch(e){rej(e)}})}};
+var DL={save:function(o){return new Promise(function(res){
+var b=(o.data instanceof Blob)?o.data:new Blob([o.data],{type:"text/plain;charset=utf-8"});
+var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(u)},1000);res()})}};
 function saveF(nm,data){var n=document.getElementById("exn");if(!DL){n.textContent="Fitur unduh tidak tersedia di tampilan ini.";return}
 n.textContent="";DL.save({filename:nm,data:data}).then(function(){n.textContent="File berhasil disimpan."}).catch(function(e){n.textContent=(e&&e.code==="declined")?"Unduhan dibatalkan.":"Unduhan gagal."})}
 function cs(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
@@ -92,20 +88,7 @@ var rows=[H];D.forEach(function(d){var r=[d.nk,d.np||"",d.nm,d.jn,d.log[0],d.don
 STAGES.forEach(function(s,k){var f=d.done||k<d.st;r.push((k===1?d.log[0]:d.log[k])||"",f?(d.by[k]||""):"");if(k===1||k===2)r.push(f?((d.lk&&d.lk[k])||""):"")});
 r.push(d.done?(d.log[7]||""):"",d.done?dd(d.log[0],d.log[7]||d.log[6]):"",tt(d,"; "));rows.push(r)});
 saveF("data-permohonan-izin-"+today()+".csv","\ufeff"+rows.map(function(r){return r.map(cs).join(";")}).join("\r\n"))}
-function expHtml(){Promise.all([fetch("css/style.css").then(function(r){return r.text()}),fetch("js/app.js").then(function(r){return r.text()})]).then(function(a){expHtml2(a[0],a[1])}).catch(function(){msg("Gagal membuat backup.")})}
-function expHtml2(css,js){var base=new URL(".",location.href).href;var c=document.documentElement.cloneNode(true);
-var lk=c.querySelector('link[rel="stylesheet"]');var st=document.createElement("style");st.textContent=css.replace(/url\(\.\.\/assets\//g,"url("+base+"assets/");lk.replaceWith(st);
-var sc=c.querySelector('script[src="js/app.js"]');var ns=document.createElement("script");ns.textContent=js;sc.replaceWith(ns);
-c.querySelectorAll("img[src]").forEach(function(i){i.setAttribute("src",new URL(i.getAttribute("src"),location.href).href)});
-c.querySelectorAll("link[rel=icon]").forEach(function(i){i.remove()});
-c.querySelector("body").className="out";c.querySelector("#vm").className="";c.querySelector("#vt").className="hid";c.querySelector("#lg").className="lg";
-["#list","#stats","#tlist","#tst"].forEach(function(s){c.querySelector(s).innerHTML=""});
-["#me","#exn","#dnt","#dht","#dbt","#le"].forEach(function(s){c.querySelector(s).textContent=""});
-c.querySelectorAll("button").forEach(function(b){b.removeAttribute("disabled")});
-c.querySelector("#eh").setAttribute("disabled","");
-c.querySelectorAll("dialog").forEach(function(d){d.removeAttribute("open")});
-c.querySelector("#lkw").setAttribute("style","display:none");
-saveF("backup-monitoring-izin-"+today()+".html","<!DOCTYPE html>\n"+c.outerHTML)}
+function expHtml(){saveF("backup-monitoring-izin-"+today()+".json",new Blob([JSON.stringify(D,null,2)],{type:"application/json"}))}
 
 var LIBX="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js";
 var LIBP="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
@@ -170,7 +153,7 @@ didParseCell:function(h){if(h.section==="body"&&R.ri[h.row.index]%2===1)h.cell.s
 var n=doc.internal.getNumberOfPages();
 for(var i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(90,100,120);doc.text("Halaman "+i+" dari "+n,148.5,205,{align:"center"})}
 return doc.output("blob")}).then(function(b){saveF("data-permohonan-izin-"+today()+".pdf",b)}).catch(function(){failMsg()})}
-document.getElementById("ex").onclick=function(){EXV="main";document.getElementById("dlge").showModal()};
+document.getElementById("ex").onclick=function(){EXV="main";document.getElementById("xyw").style.display="none";document.getElementById("dlge").showModal()};
 document.getElementById("xb").onclick=function(){document.getElementById("dlge").close()};
 document.getElementById("xc").onclick=function(){document.getElementById("dlge").close();if(EXV==="main")expData();else expTX(EXV,"csv")};
 document.getElementById("xx").onclick=function(){document.getElementById("dlge").close();if(EXV==="main")expXlsx();else expTX(EXV,"xlsx")};
@@ -272,10 +255,12 @@ function uKual(j){var u=juf(j);return u?u.q:[]}
 function sOpt(list,val,ph){if(list.length===1)return "<option selected>"+E(list[0])+"</option>";return '<option value="" disabled hidden'+(val?"":" selected")+">"+E(ph)+"</option>"+list.map(function(x){return "<option"+(x===val?" selected":"")+">"+E(x)+"</option>"}).join("")}
 var TV="",TI=-1;
 function E(v){return esc(String(v==null?"":v))}
-function go(v){var m=document.getElementById("vm"),t=document.getElementById("vt");var ac={main:"sbH",iuptls:"sb1",iujptl:"sb2"}[v];["sbH","sb1","sb2"].forEach(function(i){document.getElementById(i).classList.toggle("act",i===ac)});
+function go(v){document.getElementById("exn").textContent="";var m=document.getElementById("vm"),t=document.getElementById("vt"),d=document.getElementById("vd");var ac={main:"sbH",iuptls:"sb1",iujptl:"sb2",dbiuptls:"sb1",dbiujptl:"sb2"}[v];["sbH","sb1","sb2"].forEach(function(i){document.getElementById(i).classList.toggle("act",i===ac)});
+d.classList.add("hid");
 if(v==="main"){m.classList.remove("hid");t.classList.add("hid")}
+else if(v==="dbiuptls"||v==="dbiujptl"){TV=v.slice(2);m.classList.add("hid");t.classList.add("hid");d.classList.remove("hid");DBY="all";document.getElementById("dbq").value="";rDB();window.scrollTo(0,0)}
 else{TV=v;m.classList.add("hid");t.classList.remove("hid");document.getElementById("tq").value="";document.getElementById("tf").value="all";rT();window.scrollTo(0,0)}}
-function cmpl(c,t){return c.f.every(function(f){var v=t[f.k];if(f.t==="rows")return !!(v&&v.length);if(f.t==="file")return !!v;return !!(v&&String(v).trim())})}
+function cmpl(c,t){return c.f.every(function(f){var v=t[f.k];if(f.t==="rows")return !!(v&&v.length);if(f.t==="file")return !!v;if(f.t==="kap")return !!(t.kapkw&&t.kapkva);return !!(v&&String(v).trim())})}
 function sT(d){var t=d.tek&&d.tek[TV];if(!t)return "kosong";return cmpl(FT[TV],t)?"lengkap":"belum"}
 function fl(x,lab){if(!x)return "<b>"+lab+":</b> belum diisi";var u=String(x);return "<b>"+lab+":</b> "+(/^https?:\/\//i.test(u)?'<a href="'+E(u)+'" target="_blank" rel="noopener">Buka link</a>':E(u))}
 function plus5(s){var p=s.split("-"),y=+p[0]+5,m=+p[1],d=+p[2],last=new Date(y,m,0).getDate();if(d>last)d=last;return y+"-"+("0"+m).slice(-2)+"-"+("0"+d).slice(-2)}
@@ -296,7 +281,7 @@ function sm(t){if(!t)return '<div class="tsum">Data teknis belum diisi.</div>';
 var p=[];function L(k,v){if(v)p.push("<b>"+k+":</b> "+E(v))}
 L("Kab/Kota",t.kab);L("PIC",t.pic);L("WhatsApp",t.wa);L("Email",t.email);L("Nomor Izin",t.noizin);if(t.tglizin)L("Tanggal Izin",fmt(t.tglizin));
 var h;
-if(TV==="iuptls"){L("Alamat Pembangkit",t.alamat);if(t.kap)L("Total Kapasitas",t.kap+" "+(t.kapu||""));L("Nomor PB-UMKU",t.umku);if(t.tglumku)L("Tanggal PB-UMKU",fmt(t.tglumku));
+if(TV==="iuptls"){L("Alamat Pembangkit",t.alamat);if(t.kapkw||t.kapkva)L("Total Kapasitas",[t.kapkw?t.kapkw+" kW":"",t.kapkva?t.kapkva+" kVA":""].filter(Boolean).join(" / "));L("Nomor PB-UMKU",t.umku);if(t.tglumku)L("Tanggal PB-UMKU",fmt(t.tglumku));
 h='<div class="tsum">'+p.join(" &nbsp;|&nbsp; ")+"</div>";
 h+='<div class="tsum">'+(t.pemb||[]).map(function(r,i){return "<b>Jenis Pembangkit "+(i+1)+":</b> "+E(r.jenis)+" &middot; Jumlah Unit: "+E(r.jml)+" &middot; Sifat Penggunaan: "+E(r.sifat)}).join("<br>")+"</div>"}
 else{h='<div class="tsum">'+p.join(" &nbsp;|&nbsp; ")+"</div>";
@@ -319,7 +304,7 @@ function fld(f,t){var v=t?t[f.k]:undefined,h=(f.cas||f.pmb)?"":"<label>"+f.l+"</
 if(f.t==="tx"||f.t==="tel"||f.t==="email")h+='<input data-k="'+f.k+'" type="'+(f.t==="tx"?"text":f.t)+'" value="'+E(v)+'">';
 else if(f.t==="ta")h+='<textarea data-k="'+f.k+'">'+E(v)+"</textarea>";
 else if(f.t==="sel")h+='<select data-k="'+f.k+'">'+opt(f.o,v)+"</select>";
-else if(f.t==="kap")h+='<div class="g2"><input data-k="kap" type="number" min="0" step="any" value="'+E(t&&t.kap)+'"><select data-k="kapu">'+opt(["kW","MW","kVA","MVA"],(t&&t.kapu)||"kW",1)+"</select></div>";
+else if(f.t==="kap")h+='<div class="g2"><div class="uw"><input data-k="kapkw" type="number" min="0" step="any" placeholder="Total Kapasitas (kW)" title="Total Kapasitas (kW)" value="'+E(t&&t.kapkw)+'"><span class="un">kW</span></div><div class="uw"><input data-k="kapkva" type="number" min="0" step="any" placeholder="Total Kapasitas (kVA)" title="Total Kapasitas (kVA)" value="'+E(t&&t.kapkva)+'"><span class="un">kVA</span></div></div>';
 else if(f.t==="rows"){var rs=(v&&v.length)?v:[{}];h+='<div class="rows" data-k="'+f.k+'">'+rs.map(function(r){return rw(f,r)}).join("")+'</div><button type="button" class="ra" data-k="'+f.k+'">'+(f.cas?"+ Sertifikat Badan Usaha":(f.pmb?"+ Jenis Pembangkit":"+ Tambah baris"))+'</button>'}
 else if(f.t==="date")h+='<input data-k="'+f.k+'" type="date" value="'+E(v)+'">';
 else if(f.t==="link")h+='<input data-k="'+f.k+'" type="url" placeholder="https://..." value="'+E(v)+'">';
@@ -336,7 +321,7 @@ if(f.t==="rows"){var rs=[];box.querySelectorAll('.rows[data-k="'+f.k+'"] .rw').f
 if(f.t==="link"){var lv=box.querySelector('[data-k="'+f.k+'"]').value.trim();if(lv&&!/^https?:\/\/\S+$/i.test(lv)){er=f.l+" harus diawali http:// atau https://.";return}o[f.k]=lv;return}
 if(f.t==="file"){var inp=box.querySelector('input[data-k="'+f.k+'"]'),fx=inp.files[0],del=box.querySelector('input[data-del="'+f.k+'"]');
 if(fx){if(fx.size>10*1024*1024){er=f.l+": ukuran file maksimal 10 MB.";return}o[f.k]={name:fx.name,size:fx.size,url:URL.createObjectURL(fx)}}else if(ex[f.k]&&!(del&&del.checked))o[f.k]=ex[f.k];return}
-if(f.t==="kap"){o.kap=box.querySelector('[data-k="kap"]').value.trim();o.kapu=box.querySelector('[data-k="kapu"]').value;return}
+if(f.t==="kap"){o.kapkw=box.querySelector('[data-k="kapkw"]').value.trim();o.kapkva=box.querySelector('[data-k="kapkva"]').value.trim();return}
 o[f.k]=box.querySelector('[data-k="'+f.k+'"]').value.trim()});
 if(!er&&o.email&&!/^\S+@\S+\.\S+$/.test(o.email))er="Format email tidak valid.";
 if(!er&&o.wa&&!/^\+?[0-9][0-9 \-]{7,}$/.test(o.wa))er="Nomor WhatsApp tidak valid (gunakan angka, misalnya 081234567890).";
@@ -357,6 +342,26 @@ g("sub").innerHTML=sOpt(uSub(j,g("bidang").value),"","Sub Bidang Usaha")};
 document.getElementById("dtf").onclick=function(e){
 var a=e.target.closest(".ra");if(a){var f=FT[TV].f.filter(function(x){return x.k===a.dataset.k})[0];document.querySelector('#dtf .rows[data-k="'+f.k+'"]').insertAdjacentHTML("beforeend",rw(f,{}));rnum();return}
 var x=e.target.closest(".rx");if(x){var row=x.parentNode,box=row.parentNode;if(box.children.length>1){row.remove();rnum()}else row.querySelectorAll("[data-c]").forEach(function(i){i.value=""})}};
+var DBY="all";
+SIC.yr='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>';
+function dbRows(k){var spec=TXS[k],H=["No","Nama Perusahaan","No. Kegiatan Usaha (NKU)","Nomor Permohonan","Tanggal Izin Terbit"].concat(spec.map(function(x){return x.h})),R=[];
+D.filter(function(d){var y=yearOf(d,k);return d.jn===FT[k].jn&&y>=2022&&y<=2026}).forEach(function(d){var t=d.tek&&d.tek[k];R.push({y:yearOf(d,k),c:[0,d.nm,d.nk||"",d.np||"",fmt(izinDate(d,k))].concat(spec.map(function(x){return t?(x.v(t)||""):""}))})});
+return {H:H,R:R,spec:spec}}
+function rDB(){var k=TV,c=FT[k],b=dbRows(k),q=document.getElementById("dbq").value.toLowerCase();
+document.getElementById("dbt").textContent="Database "+c.ttl.replace("Data ","")+" 2022-2026";
+document.getElementById("dbs").textContent=c.sub+" | perusahaan dengan izin terbit tahun 2022 sampai 2026";
+function bx(key,lb,n){return '<div class="stat'+(DBY===String(key)?" on":"")+'" data-y="'+key+'">'+ico("yr")+"<b>"+n+"</b><span>"+lb+"</span></div>"}
+var st=bx("all","Semua 2022-2026",b.R.length);[2022,2023,2024,2025,2026].forEach(function(y){st+=bx(y,"Izin terbit "+y,b.R.filter(function(r){return r.y===y}).length)});
+document.getElementById("dby").innerHTML=st;
+var rows=b.R.filter(function(r){return (DBY==="all"||String(r.y)===DBY)&&r.c.slice(1,4).join(" ").toLowerCase().indexOf(q)>-1});
+var h="<thead><tr>"+b.H.map(function(x){return "<th>"+E(x)+"</th>"}).join("")+"</tr></thead><tbody>";
+rows.forEach(function(r,i){h+="<tr>"+r.c.map(function(v,j){if(j===0)return "<td>"+(i+1)+"</td>";var L=j>=5&&b.spec[j-5].L;if(L&&v)return '<td><a href="'+E(v)+'" target="_blank" rel="noopener">Buka link</a></td>';return "<td>"+E(v)+"</td>"}).join("")+"</tr>"});
+if(!rows.length)h+='<tr><td colspan="'+b.H.length+'">Belum ada data izin terbit pada pilihan ini.</td></tr>';
+document.getElementById("dbtab").innerHTML=h+"</tbody>"}
+document.getElementById("tdb").onclick=function(){go(TV==="iuptls"?"dbiuptls":"dbiujptl")};
+document.getElementById("dby").onclick=function(e){var el=e.target.closest(".stat");if(!el)return;DBY=el.dataset.y;rDB()};
+document.getElementById("dbq").oninput=rDB;
+document.getElementById("dbx").onclick=function(){EXV=TV;document.getElementById("xyw").style.display="block";document.getElementById("xy").value=DBY==="all"?"all":DBY;document.getElementById("dlge").showModal()};
 var EXV="main";
 var TXS={
 iuptls:[
@@ -365,7 +370,8 @@ iuptls:[
 {h:"PIC",v:function(t){return t.pic},w:20,pdf:"A"},
 {h:"Nomor WhatsApp",v:function(t){return t.wa},w:18,pdf:"A"},
 {h:"Email",v:function(t){return t.email},w:26,pdf:"A"},
-{h:"Total Kapasitas",v:function(t){return t.kap?t.kap+" "+(t.kapu||""):""},w:16,pdf:"A",c:1},
+{h:"Total Kapasitas (kW)",v:function(t){return t.kapkw?t.kapkw+" kW":""},w:16,pdf:"A",c:1},
+{h:"Total Kapasitas (kVA)",v:function(t){return t.kapkva?t.kapkva+" kVA":""},w:18,pdf:"A",c:1},
 {h:"Jenis Pembangkit",v:function(t){return (t.pemb||[]).map(function(r){return r.jenis}).join("\n")},w:40,pdf:"B"},
 {h:"Jumlah Unit",v:function(t){return (t.pemb||[]).map(function(r){return r.jml}).join("\n")},w:12,pdf:"B",c:1},
 {h:"Sifat Penggunaan",v:function(t){return (t.pemb||[]).map(function(r){return r.sifat}).join("\n")},w:16,pdf:"B",c:1},
@@ -389,16 +395,18 @@ iujptl:[
 {h:"Tanggal Terbit",v:function(t){return (t.usaha||[]).map(function(r){return r.tgl?fmt(r.tgl):"-"}).join("\n")},w:16,pdf:"B",c:1},
 {h:"Link File Lampiran Teknis",v:function(t){return t.lamp},w:24,L:1},
 {h:"Link Izin",v:function(t){return t.izin},w:24,L:1}]};
-function tBuild(k){var spec=TXS[k],H=["No","Nama Perusahaan","No. Kegiatan Usaha (NKU)","Status Data"].concat(spec.map(function(x){return x.h})),R=[];
-D.filter(function(d){return d.jn===FT[k].jn}).forEach(function(d,i){var t=d.tek&&d.tek[k];var st=t?(cmpl(FT[k],t)?"Data lengkap":"Belum lengkap"):"Belum diisi";
+function izinDate(d,k){var t=d.tek&&d.tek[k];if(k==="iujptl"&&t&&t.tglizin)return t.tglizin;return d.done?(d.log[7]||d.log[6]):""}
+function yearOf(d,k){var x=izinDate(d,k);return x?+String(x).slice(0,4):0}
+function tBuild(k,yr){var spec=TXS[k],H=["No","Nama Perusahaan","No. Kegiatan Usaha (NKU)","Status Data"].concat(spec.map(function(x){return x.h})),R=[];
+D.filter(function(d){return d.jn===FT[k].jn&&(!yr||yearOf(d,k)===yr)}).forEach(function(d,i){var t=d.tek&&d.tek[k];var st=t?(cmpl(FT[k],t)?"Data lengkap":"Belum lengkap"):"Belum diisi";
 R.push([i+1,d.nm,d.nk||"",st].concat(spec.map(function(x){return t?(x.v(t)||""):""})))});
 return {H:H,R:R,spec:spec}}
-function expTX(k,f){if(!needDL())return;var b=tBuild(k),c=FT[k];
-if(f==="csv"){saveF("data-teknis-"+k+"-"+today()+".csv","\ufeff"+[b.H].concat(b.R).map(function(r){return r.map(function(v){return cs(String(v).replace(/\n/g,"; "))}).join(";")}).join("\r\n"));return}
+function expTX(k,f){var yr=document.getElementById("xy").value;yr=yr==="all"?0:+yr;var b=tBuild(k,yr),c=FT[k];if(!b.R.length){msg(yr?"Tidak ada data dengan izin terbit tahun "+yr+".":"Tidak ada data untuk diekspor.");return}if(!needDL())return;var ys=yr?"-izin"+yr:"",yt=yr?" (Izin Terbit "+yr+")":"";
+if(f==="csv"){saveF("data-teknis-"+k+ys+"-"+today()+".csv","\ufeff"+[b.H].concat(b.R).map(function(r){return r.map(function(v){return cs(String(v).replace(/\n/g,"; "))}).join(";")}).join("\r\n"));return}
 if(f==="xlsx"){loadJs(LIBX).then(function(){var wb=new ExcelJS.Workbook();wb.creator="Monitoring Izin";wb.created=new Date();
 var w=[6,34,22,16],ctr=[0,3],lk=[];b.spec.forEach(function(x,i){w.push(x.w);if(x.c)ctr.push(i+4);if(x.L)lk.push(i+4)});
-mkSheet(wb,c.ttl,c.ttl+" - Data Teknis Perusahaan",b.H,b.R,w,ctr,lk,b.R.map(function(x,i){return i%2===1}));
-return wb.xlsx.writeBuffer()}).then(function(buf){saveF("data-teknis-"+k+"-"+today()+".xlsx",new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}))}).catch(function(){failMsg()});return}
+mkSheet(wb,c.ttl,c.ttl+" - Data Teknis Perusahaan"+yt,b.H,b.R,w,ctr,lk,b.R.map(function(x,i){return i%2===1}));
+return wb.xlsx.writeBuffer()}).then(function(buf){saveF("data-teknis-"+k+ys+"-"+today()+".xlsx",new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}))}).catch(function(){failMsg()});return}
 loadJs(LIBP).then(function(){return loadJs(LIBT)}).then(function(){
 var J=window.jspdf.jsPDF,doc=new J({orientation:"landscape",unit:"mm",format:"a4"});var meta="Dicetak: "+fmt(today())+" oleh "+(ME?ME.n:"-");
 function head(t){doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text(t,10,14);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text(meta,10,19)}
@@ -407,9 +415,9 @@ function tab(tag){var ix=tag==="A"?[0,1,2,3]:[0,1];b.spec.forEach(function(x,i){
 doc.autoTable({startY:23,head:[ix.map(function(i){return b.H[i]})],body:b.R.map(function(r){return ix.map(function(i){return r[i]})}),theme:"grid",
 styles:{fontSize:7.5,cellPadding:1.6,valign:"middle",overflow:"linebreak",lineColor:[184,196,220],lineWidth:.2,textColor:[27,36,48]},headStyles:hs,margin:{left:10,right:10,bottom:14},columnStyles:{0:{cellWidth:9,halign:"center"}},
 didParseCell:function(h){if(h.section==="body"&&h.row.index%2===1)h.cell.styles.fillColor=[241,245,251]}})}
-head(c.ttl+" - Identitas dan Kontak");tab("A");doc.addPage();head(c.ttl+" - Data Teknis");tab("B");
+head(c.ttl+" - Identitas dan Kontak"+yt);tab("A");doc.addPage();head(c.ttl+" - Data Teknis"+yt);tab("B");
 var n=doc.internal.getNumberOfPages();for(var i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(90,100,120);doc.text("Halaman "+i+" dari "+n,148.5,205,{align:"center"})}
-return doc.output("blob")}).then(function(bl){saveF("data-teknis-"+k+"-"+today()+".pdf",bl)}).catch(function(){failMsg()})}
-document.getElementById("tex").onclick=function(){EXV=TV;document.getElementById("dlge").showModal()};
+return doc.output("blob")}).then(function(bl){saveF("data-teknis-"+k+ys+"-"+today()+".pdf",bl)}).catch(function(){failMsg()})}
+document.getElementById("tex").onclick=function(){EXV=TV;document.getElementById("xyw").style.display="block";document.getElementById("xy").value="all";document.getElementById("dlge").showModal()};
 document.getElementById("hlogo").src=document.querySelector(".lglogo").src;
 render();
